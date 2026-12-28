@@ -70,3 +70,4 @@ Scan the QR code with Expo Go. Your phone and laptop need to be on the same Wi-F
 - Speech becomes text on the phone. Audio is never saved.
 - Readings stay on the phone. There are no accounts.
 - Guidebooks are copyrighted, so they are not included in the app or in this repository.
+- The guidebook text and your practice answers are sent to an AI service (Gemini). Real readings are not.
