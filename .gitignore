@@ -41,3 +41,8 @@ example
 # generated native folders
 /ios
 /android
+
+# Private files
+.env
+*.pdf
+cards.json
