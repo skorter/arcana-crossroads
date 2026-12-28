@@ -1,56 +1,73 @@
-# Welcome to your Expo app 👋
+# Arcana: Crossroads
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+_The tarot app that wants you to stop needing it._
 
-## Get started
+Arcana: Crossroads is an Android app for beginner tarot readers who read for friends and family. It works alongside a physical deck: it shows a few keywords per card during a reading, listens to how you explain each card, and gradually hides the hints as you learn your deck.
 
-1. Install dependencies
+This is my second individual project for the Mobile semester.
 
-   ```bash
-   npm install
-   ```
+> **Status:** in development. Phase 1 (project setup) is finished. The features below are planned and are built step by step.
 
-2. Start the app
+## The problem
 
-   ```bash
-   npx expo start
-   ```
+Beginner readers need card meanings at hand to feel confident. But looking them up on a phone interrupts the conversation, and they never learn their deck. More help makes them dependent, and less help makes them give up.
 
-In the output, you'll find options to open the app in a
+**Research question:** How can we support beginner tarot readers during readings for others, without making them dependent on the app or breaking the connection with the person they are reading for?
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Planned features
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Part         | What it does                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------- |
+| **Read**     | Scan the cards for past, present and future, see 2–3 keywords per card, and explain them out loud |
+| **Grimoire** | A diary with your own interpretations and how well you know each card                             |
+| **Learn**    | Practise explaining cards to a pretend client                                                     |
 
-## Get a fresh project
+The app never writes the reading for you. Card meanings come only from a guidebook PDF that you import yourself.
 
-When you're ready, run:
+## Tech stack
 
-```bash
-npm run reset-project
+| Technology                               | Why                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------- |
+| React Native + Expo (SDK 58), TypeScript | One codebase, and access to the camera, microphone and light sensor   |
+| SQLite (`expo-sqlite`)                   | Readings and progress stay on the phone and work offline              |
+| Supabase Edge Functions                  | Process the PDF and keep the AI key out of the app                    |
+| Gemini API                               | Picks keywords from the guidebook text and plays the practice clients |
+| Jest                                     | Automatic tests for the app's logic                                   |
+
+## Architecture
+
+The app has three layers. A file only uses code from its own layer or a lower one.
+
+![Component diagram of the app](docs/component-diagram.png)
+
+The folders follow this diagram:
+
+```text
+src/app/          screens and tabs (Expo Router)              Presentation
+src/components/   reusable parts, such as the card tile       Presentation
+src/logic/        cards, reading, grimoire, learn, theme      Logic
+src/services/     speech, card recognition, light, AI client  Data & services
+src/data/         database and repositories                   Data & services
+supabase/         backend functions
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Run the app
 
-### Other setup steps
+You need [Node.js](https://nodejs.org) (LTS) and an Android phone with [Expo Go](https://expo.dev/go).
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+git clone https://github.com/skorter/arcana-crossroads.git
+cd arcana-crossroads
+npm install
+npx expo start
+```
 
-## Learn more
+Scan the QR code with Expo Go. Your phone and laptop need to be on the same Wi-Fi. If they can't connect, log in with `npx expo login` and use `npx expo start --tunnel`.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Privacy
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- The app only listens when the person you read for agrees, and asks this for every reading.
+- Speech becomes text on the phone. Audio is never saved.
+- Readings stay on the phone. There are no accounts.
+- Guidebooks are copyrighted, so they are not included in the app or in this repository.
+- The guidebook text and your practice answers are sent to an AI service (Gemini). Real readings are not.
