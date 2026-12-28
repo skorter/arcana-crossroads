@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.sylvio.arcanacrossroads"
     },
     "web": {
       "output": "server",
@@ -35,7 +36,21 @@
       ],
       "expo-sqlite",
       "expo-font",
-      "expo-speech-recognition"
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Arcana uses the camera to recognise the cards on your table.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Arcana listens while you explain your cards. Audio is not kept.",
+          "speechRecognitionPermission": "Arcana turns your explanation into text to see which cards you know."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
