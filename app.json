@@ -8,7 +8,11 @@
     "scheme": "arcanacrossroads",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Arcana turns your explanation into text to see which cards you know.",
+        "NSMicrophoneUsageDescription": "Arcana listens while you explain your cards. Audio is not kept."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +22,11 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.sylvio.arcanacrossroads"
+      "package": "com.sylvio.arcanacrossroads",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "server",
@@ -55,6 +63,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "773fa485-994a-4dc8-8991-e4a7b491f9e7"
+      }
     }
   }
 }
