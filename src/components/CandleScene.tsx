@@ -19,8 +19,8 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 
-import { cardColors } from "@/logic/theme/palettes";
 import { useTheme } from "@/logic/theme/ThemeProvider";
+import { cardColors } from "@/theme/palettes";
 
 // The scene is drawn on this size and then scaled to fill the screen.
 export const SCENE = { width: 390, height: 758 };

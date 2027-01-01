@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { FrameButton } from "@/components/FrameButton";
 import { Screen } from "@/components/Screen";
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { spacing, textStyles } from "@/logic/theme/typography";
+import { spacing, textStyles } from "@/theme/typography";
 
 type PanelProps = { title: string; text: string; onPress?: () => void };
 

@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useColorScheme } from "react-native";
 
-import { palettes, type Palette, type ThemeName } from "./palettes";
+import { palettes, type Palette, type ThemeName } from "../../theme/palettes";
 import { pickTheme, type ThemeChoice } from "./themeManager";
 
 type Theme = {

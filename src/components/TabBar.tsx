@@ -3,9 +3,9 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Circle, Path } from "react-native-svg";
 
-import { cardColors } from "@/logic/theme/palettes";
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { textStyles } from "@/logic/theme/typography";
+import { cardColors } from "@/theme/palettes";
+import { textStyles } from "@/theme/typography";
 
 const TABS: Record<string, { label: string; icon?: string }> = {
   today: {

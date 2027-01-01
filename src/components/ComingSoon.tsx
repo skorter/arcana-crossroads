@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { spacing, textStyles } from "@/logic/theme/typography";
+import { spacing, textStyles } from "@/theme/typography";
 
 import { Screen } from "./Screen";
 

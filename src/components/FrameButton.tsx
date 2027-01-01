@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { spacing, textStyles } from "@/logic/theme/typography";
+import { spacing, textStyles } from "@/theme/typography";
 
 type Props = {
   label: string;

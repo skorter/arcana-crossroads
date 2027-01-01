@@ -1,4 +1,4 @@
-import type { ThemeName } from "./palettes";
+import type { ThemeName } from "../../theme/palettes";
 
 // What the reader can choose on the You screen.
 export type ThemeChoice = "auto" | ThemeName;

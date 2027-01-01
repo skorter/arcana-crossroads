@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CandleScene, SCENE } from "@/components/CandleScene";
 import { FrameButton } from "@/components/FrameButton";
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { fonts } from "@/logic/theme/typography";
+import { fonts } from "@/theme/typography";
 
 // The first screen when you open the app.
 export default function Start() {

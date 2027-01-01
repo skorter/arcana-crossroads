@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Defs, RadialGradient, Rect, Stop } from "react-native-svg";
 
 import { useTheme } from "@/logic/theme/ThemeProvider";
-import { spacing, textStyles } from "@/logic/theme/typography";
+import { spacing, textStyles } from "@/theme/typography";
 
 type Props = { title: string; subtitle?: string; children?: ReactNode };
 

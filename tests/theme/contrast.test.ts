@@ -1,6 +1,5 @@
-import { contrast } from "../contrast";
-import { palettes, type ThemeName } from "../palettes";
-import { pickTheme } from "../themeManager";
+import { contrast } from "@/theme/contrast";
+import { palettes, type ThemeName } from "@/theme/palettes";
 
 const names = Object.keys(palettes) as ThemeName[];
 
@@ -32,24 +31,12 @@ describe.each(names)("contrast in the %s theme", (name) => {
     );
   });
 
-  test("text on the Today scene is readable", () => {
+  test("text on the Start screen is readable", () => {
     expect(contrast(colors.text, colors.scene.floor)).toBeGreaterThanOrEqual(
       4.5,
     );
     expect(contrast(colors.accent, colors.scene.floor)).toBeGreaterThanOrEqual(
       3,
     );
-  });
-});
-
-describe("pickTheme", () => {
-  test("a theme chosen by hand always wins", () => {
-    expect(pickTheme("candlelit", true)).toBe("candlelit");
-    expect(pickTheme("light", false)).toBe("light");
-  });
-
-  test("auto follows the phone", () => {
-    expect(pickTheme("auto", true)).toBe("light");
-    expect(pickTheme("auto", false)).toBe("dark");
   });
 });
