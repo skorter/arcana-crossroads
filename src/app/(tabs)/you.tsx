@@ -5,10 +5,11 @@ import { useEffect, useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
+import { RoomLightRow } from "@/components/RoomLightRow";
 import { Screen } from "@/components/Screen";
 import { useTheme } from "@/logic/theme/ThemeProvider";
 import { themeChoices } from "@/logic/theme/themeManager";
-import { spacing, textStyles } from "@/logic/theme/typography";
+import { spacing, textStyles } from "@/theme/typography";
 
 const ICONS = {
   microphone:
@@ -108,6 +109,8 @@ export default function You() {
             good={camera?.granted}
             onPress={changeCamera}
           />
+          <View style={{ height: 1, backgroundColor: colors.border }} />
+          <RoomLightRow />
         </View>
       </View>
 
