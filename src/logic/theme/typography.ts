@@ -10,7 +10,7 @@ export const fonts = {
 // Cormorant Garamond: card names, titles and buttons. Italic: the reader's own words.
 // DM Sans: everything functional.
 export const textStyles = {
-  title: { fontFamily: fonts.heading, fontSize: 40, lineHeight: 46 },
+  title: { fontFamily: fonts.heading, fontSize: 40, lineHeight: 54 },
   heading: { fontFamily: fonts.heading, fontSize: 27, lineHeight: 33 },
   button: { fontFamily: fonts.headingBold, fontSize: 20, lineHeight: 26 },
   quote: { fontFamily: fonts.headingItalic, fontSize: 21, lineHeight: 28 },
